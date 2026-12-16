@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คิวเพลง</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--text:#f4f1ff;--muted:#a9a3c4;
+  --grad:linear-gradient(135deg,#ff4d8d,#8b5cf6)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Prompt,system-ui,sans-serif;color:var(--text);min-height:100vh;
+  background:radial-gradient(circle at 10% 0,#3b1c63 0,transparent 45%),
+  radial-gradient(circle at 100% 20%,#5b1745 0,transparent 40%),#0e0b1a}
+.wrap{max-width:1040px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px}
+h1{font-size:1.3rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:860px){.grid{grid-template-columns:1.25fr 1fr;align-items:start}}
+.col{display:grid;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;backdrop-filter:blur(12px)}
+h2{font-size:1rem;margin-bottom:10px}
+.screen{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.screen iframe{width:100%;height:100%;border:0}
+.title{font-weight:600;margin-top:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sub{color:var(--muted);font-size:.8rem}
+input[type=range]{width:100%;accent-color:#ff4d8d;margin-top:10px}
+.times{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:8px 16px;cursor:pointer}
+button:active{transform:scale(.96)}
+.primary{background:var(--grad);border:0;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+input[type=text],input[type=search]{font:inherit;width:100%;min-width:0;color:var(--text);
+  background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:999px;padding:10px 16px;outline:0}
+input:focus{border-color:#ff4d8d}
+form{display:flex;gap:8px}
+form button{white-space:nowrap}
+.list{list-style:none;max-height:360px;overflow:auto;margin-top:8px}
+.list li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.list img{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.info{flex:1;min-width:0}
+.info div{font-size:.85rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.small{padding:4px 12px}
+#qr{background:#fff;border-radius:14px;width:180px;display:block;margin:0 auto 8px}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(10,7,20,.92);z-index:10}
+.overlay .card{width:100%;max-width:340px;display:grid;gap:12px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="gate">
+  <div class="card">
+    <h1>🎵 คิวเพลง</h1>
+    <p class="sub">ห้อง <b class="code"></b></p>
+    <input type="text" id="name" maxlength="20" placeholder="ชื่อเล่นของคุณ">
+    <button class="primary" id="enter">เข้าห้อง</button>
+    <button id="create">สร้างห้องใหม่</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <h1>🎵 คิวเพลง</h1>
+    <span class="sub">ห้อง <b class="code"></b> · 👥 <span id="online">0</span> เครื่อง</span>
+  </header>
+  <div class="grid">
+    <div class="col">
+      <section class="card">
+        <div class="screen"><div id="player"></div></div>
+        <div class="title" id="title">ยังไม่มีเพลง</div>
+        <div class="sub" id="by">ค้นหาแล้วกด “เพิ่ม” ได้เลย</div>
+        <input type="range" id="bar" min="0" max="100" value="0" aria-label="ตำแหน่งเพลง">
+        <div class="times"><span id="now">0:00</span><span id="total">0:00</span></div>
+        <div class="row">
+          <button class="primary" id="toggle">▶ เล่น</button>
+          <button id="next">⏭ ข้าม</button>
+          <button id="mute">🔊 เสียงเครื่องนี้</button>
+        </div>
+      </section>
+      <section class="card">
+        <h2>📱 สแกนเพื่อเข้าห้อง</h2>
+        <img id="qr" alt="QR code ของห้อง">
+        <p class="sub" id="warn" hidden>⚠️ ตอนนี้เปิดด้วย localhost เครื่องอื่นจะสแกนเข้าไม่ได้ ให้เปิดด้วยลิงก์สาธารณะ</p>
+        <div class="row"><button id="copy">คัดลอกลิงก์</button></div>
+      </section>
+    </div>
+    <div class="col">
+      <section class="card">
+        <h2>🔍 ค้นหาเพลง</h2>
+        <form id="search">
+          <input type="search" id="q" placeholder="ชื่อเพลง หรือ ศิลปิน">
+          <button class="primary">ค้นหา</button>
+        </form>
+        <p class="sub" id="status"></p>
+        <ul class="list" id="results"></ul>
+      </section>
+      <section class="card">
+        <h2>📃 คิวถัดไป (<span id="count">0</span>)</h2>
+        <ul class="list" id="queue"></ul>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const socket = io();
+const room = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
+let state = null, offset = 0, player, ready = false, joined = false,
+    loadedId = null, lastSeek = 0, dragging = false, name = '';
+
+/* ----- หน้าเข้าห้อง ----- */
+const valid = /^[A-Z0-9]{4,8}$/.test(room);
+document.querySelectorAll('.code').forEach(e => e.textContent = valid ? room : '-');
+$('name').hidden = $('enter').hidden = !valid;
+$('create').hidden = valid;
+$('create').onclick = () =>
+  location.search = '?room=' + Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, 'X');
+$('enter').onclick = () => {
+  name = $('name').value;
+  joined = true;
+  $('gate').hidden = true;
+  socket.emit('join', { room, name });
+  if (ready) player.playVideo(); // การแตะปุ่มช่วยให้เบราว์เซอร์ยอมเล่นเสียง
+};
+if (valid) {
+  $('qr').src = '/api/qr?text=' + encodeURIComponent(location.href);
+  $('warn').hidden = !['localhost', '127.0.0.1'].includes(location.hostname);
+}
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); $('copy').textContent = 'คัดลอกแล้ว ✓'; }
+  catch { prompt('คัดลอกลิงก์นี้', location.href); }
+};
+
+/* ----- ซิงก์นาฬิกากับเซิร์ฟเวอร์ ----- */
+function syncClock() {
+  let best = Infinity;
+  for (let i = 0; i < 5; i++) setTimeout(() => {
+    const t0 = Date.now();
+    socket.emit('time', server => {
+      const t1 = Date.now(), rtt = t1 - t0;
+      if (rtt < best) { best = rtt; offset = server - (t0 + t1) / 2; }
+    });
+  }, i * 200);
+}
+socket.on('connect', () => { syncClock(); if (joined) socket.emit('join', { room, name }); });
+setInterval(syncClock, 60000);
+
+const expected = () => !state?.current ? 0 : Math.max(0, state.playing
+  ? state.position + (Date.now() + offset - state.updatedAt) / 1000 : state.position);
+
+/* ----- เครื่องเล่น YouTube ----- */
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('player', {
+    playerVars: { playsinline: 1, controls: 0, disablekb: 1, rel: 0 },
+    events: {
+      onReady: () => { ready = true; apply(); },
+      onStateChange: e => { if (e.data === 0 && state?.current) socket.emit('next', state.current.id); },
+      onError: e => { if ([100, 101, 150].includes(e.data) && state?.current) socket.emit('next', state.current.id); }
+    }
+  });
+};
+
+function apply() {
+  if (!ready || !joined || !state) return;
+  const c = state.current;
+  if (!c) { if (loadedId) { player.stopVideo(); loadedId = null; } return; }
+  if (loadedId !== c.id) {
+    loadedId = c.id;
+    lastSeek = Date.now();
+    const opt = { videoId: c.videoId, startSeconds: expected() };
+    state.playing ? player.loadVideoById(opt) : player.cueVideoById(opt);
+    return;
+  }
+  const s = player.getPlayerState();
+  if (!state.playing) { if (s === 1 || s === 3) player.pauseVideo(); }
+  else if (s !== 1 && s !== 3 && s !== 0) player.playVideo();
+  // ถ้าเพี้ยนเกิน 1 วินาที ให้กระโดดไปให้ตรง
+  const target = expected();
+  if (s !== 0 && Math.abs(player.getCurrentTime() - target) > 1 && Date.now() - lastSeek > 4000) {
+    lastSeek = Date.now();
+    player.seekTo(target, true);
+  }
+}
+
+/* ----- แสดงผล ----- */
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+function item(song, sub, label, onClick) {
+  const li = document.createElement('li');
+  const img = document.createElement('img'); img.src = song.thumb; img.alt = '';
+  const info = document.createElement('div'); info.className = 'info';
+  const t = document.createElement('div'); t.textContent = song.title;
+  const d = document.createElement('div'); d.className = 'sub'; d.textContent = sub;
+  const b = document.createElement('button'); b.className = 'small'; b.textContent = label;
+  b.onclick = () => onClick(b);
+  info.append(t, d); li.append(img, info, b);
+  return li;
+}
+
+socket.on('state', s => {
+  state = s;
+  $('online').textContent = s.online;
+  $('title').textContent = s.current?.title || 'ยังไม่มีเพลง';
+  $('by').textContent = s.current ? `เพิ่มโดย ${s.current.by}` : 'ค้นหาแล้วกด “เพิ่ม” ได้เลย';
+  $('toggle').textContent = s.playing ? '⏸ หยุด' : '▶ เล่น';
+  $('count').textContent = s.queue.length;
+  $('queue').replaceChildren(...s.queue.map(q =>
+    item(q, `เพิ่มโดย ${q.by} · ${fmt(q.duration)}`, '✕', () => socket.emit('remove', q.id))));
+  apply();
+});
+
+setInterval(() => {
+  const dur = state?.current?.duration || 0, pos = Math.min(expected(), dur);
+  $('total').textContent = fmt(dur);
+  if (!dragging) { $('bar').max = dur || 100; $('bar').value = pos; $('now').textContent = fmt(pos); }
+}, 250);
+setInterval(apply, 1000);
+
+/* ----- ปุ่มควบคุม ----- */
+$('toggle').onclick = () => socket.emit('toggle');
+$('next').onclick = () => state?.current && socket.emit('next', state.current.id);
+$('bar').oninput = () => { dragging = true; $('now').textContent = fmt($('bar').value); };
+$('bar').onchange = () => { dragging = false; socket.emit('seek', Number($('bar').value)); };
+$('mute').onclick = () => {
+  if (!ready) return;
+  const muted = player.isMuted();
+  muted ? player.unMute() : player.mute();
+  $('mute').textContent = muted ? '🔊 เสียงเครื่องนี้' : '🔇 ปิดเสียงอยู่';
+};
+
+$('search').onsubmit = async e => {
+  e.preventDefault();
+  const q = $('q').value.trim();
+  if (!q) return;
+  $('status').textContent = 'กำลังค้นหา...';
+  $('results').replaceChildren();
+  try {
+    const res = await fetch('/api/search?q=' + encodeURIComponent(q));
+    if (!res.ok) throw 0;
+    const list = await res.json();
+    $('status').textContent = list.length ? '' : 'ไม่พบเพลง';
+    $('results').replaceChildren(...list.map(s =>
+      item(s, `${s.author} · ${fmt(s.duration)}`, '+ เพิ่ม', b =>
+        socket.emit('add', s, () => { b.textContent = '✓'; b.disabled = true; }))));
+  } catch { $('status').textContent = 'ค้นหาไม่สำเร็จ ลองใหม่อีกครั้ง'; }
+};
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
