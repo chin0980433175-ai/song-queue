@@ -4,55 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>คิวเพลง</title>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--text:#f4f1ff;--muted:#a9a3c4;
-  --grad:linear-gradient(135deg,#ff4d8d,#8b5cf6)}
+:root{--bg:#000;--card:#000;--line:#555;--text:#fff;--muted:#c4c4c4}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Prompt,system-ui,sans-serif;color:var(--text);min-height:100vh;
-  background:radial-gradient(circle at 10% 0,#3b1c63 0,transparent 45%),
-  radial-gradient(circle at 100% 20%,#5b1745 0,transparent 40%),#0e0b1a}
+body{font-family:"IBM Plex Sans Thai",system-ui,sans-serif;color:var(--text);background:var(--bg);min-height:100vh;line-height:1.5}
 .wrap{max-width:1040px;margin:auto;padding:16px}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px}
-h1{font-size:1.3rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #fff}
+h1{font-size:1.4rem;font-weight:700}
 .grid{display:grid;gap:16px;grid-template-columns:1fr}
 @media(min-width:860px){.grid{grid-template-columns:1.25fr 1fr;align-items:start}}
-.col{display:grid;gap:16px;min-width:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;backdrop-filter:blur(12px)}
-h2{font-size:1rem;margin-bottom:10px}
-.screen{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.col{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+h2{font-size:1.05rem;font-weight:700;margin-bottom:10px}
+.screen{aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#000;border:1px solid var(--line)}
 .screen iframe{width:100%;height:100%;border:0}
-.title{font-weight:600;margin-top:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.sub{color:var(--muted);font-size:.8rem}
-input[type=range]{width:100%;accent-color:#ff4d8d;margin-top:10px}
-.times{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
-button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);
-  border-radius:999px;padding:8px 16px;cursor:pointer}
-button:active{transform:scale(.96)}
-.primary{background:var(--grad);border:0;font-weight:600}
+.title{font-weight:700;margin-top:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sub{color:var(--muted);font-size:.85rem}
+input[type=range]{width:100%;accent-color:#fff;margin-top:10px}
+.times{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+button{font:inherit;font-weight:500;color:#fff;background:#000;border:1px solid #fff;border-radius:4px;padding:8px 16px;cursor:pointer}
+button:hover{background:#fff;color:#000}
+button:active{transform:scale(.97)}
+button:disabled{border-color:var(--line);color:var(--muted);background:#000;cursor:default}
+.primary{background:#fff;color:#000;font-weight:700}
+.primary:hover{background:#ddd}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
-input[type=text],input[type=search]{font:inherit;width:100%;min-width:0;color:var(--text);
-  background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:999px;padding:10px 16px;outline:0}
-input:focus{border-color:#ff4d8d}
+input[type=text],input[type=search]{font:inherit;width:100%;min-width:0;color:#fff;background:#000;border:1px solid var(--line);border-radius:4px;padding:10px 12px;outline:0}
+input[type=text]:focus,input[type=search]:focus{border-color:#fff;box-shadow:0 0 0 1px #fff}
 form{display:flex;gap:8px}
 form button{white-space:nowrap}
 .list{list-style:none;max-height:360px;overflow:auto;margin-top:8px}
-.list li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.list img{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.list li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #333}
+.list img{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:2px;filter:grayscale(1);background:#222}
 .info{flex:1;min-width:0}
-.info div{font-size:.85rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.small{padding:4px 12px}
-#qr{background:#fff;border-radius:14px;width:180px;display:block;margin:0 auto 8px}
-.overlay{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(10,7,20,.92);z-index:10}
+.info div{font-size:.9rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.small{padding:4px 12px;white-space:nowrap}
+#qr{background:#fff;border-radius:4px;width:180px;display:block;margin:0 auto 8px}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#000;z-index:10}
 .overlay .card{width:100%;max-width:340px;display:grid;gap:12px;text-align:center}
 [hidden]{display:none!important}
+/* ----- แสง ----- */
+#lights{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:0;transition:opacity .8s}
+#lights i{position:absolute;top:-10vh;width:30vw;height:120vh;transform-origin:50% 0;
+  background:linear-gradient(rgba(255,255,255,.22),transparent 85%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%)}
+#lights i:first-child{left:-5vw}
+#lights i:last-child{right:-5vw}
+body.lit #lights{opacity:1}
+.wrap{position:relative;z-index:1}
+.card{background:rgba(0,0,0,.82)}
+.eq{display:flex;align-items:flex-end;gap:3px;height:40px;margin-top:10px}
+.eq b{flex:1;height:100%;background:#fff;transform-origin:bottom;transform:scaleY(.05)}
 </style>
 </head>
 <body>
 
 <div class="overlay" id="gate">
   <div class="card">
-    <h1>🎵 คิวเพลง</h1>
+    <h1>คิวเพลง</h1>
     <p class="sub">ห้อง <b class="code"></b></p>
     <input type="text" id="name" maxlength="20" placeholder="ชื่อเล่นของคุณ">
     <button class="primary" id="enter">เข้าห้อง</button>
@@ -60,35 +69,39 @@ form button{white-space:nowrap}
   </div>
 </div>
 
+<div id="lights" aria-hidden="true"><i></i><i></i></div>
+
 <div class="wrap">
   <header>
-    <h1>🎵 คิวเพลง</h1>
-    <span class="sub">ห้อง <b class="code"></b> · 👥 <span id="online">0</span> เครื่อง</span>
+    <h1>คิวเพลง</h1>
+    <span class="sub">ห้อง <b class="code"></b> · <span id="online">0</span> เครื่อง</span>
   </header>
   <div class="grid">
     <div class="col">
       <section class="card">
         <div class="screen"><div id="player"></div></div>
+        <div class="eq" id="eq" aria-hidden="true"></div>
         <div class="title" id="title">ยังไม่มีเพลง</div>
         <div class="sub" id="by">ค้นหาแล้วกด “เพิ่ม” ได้เลย</div>
         <input type="range" id="bar" min="0" max="100" value="0" aria-label="ตำแหน่งเพลง">
         <div class="times"><span id="now">0:00</span><span id="total">0:00</span></div>
         <div class="row">
-          <button class="primary" id="toggle">▶ เล่น</button>
-          <button id="next">⏭ ข้าม</button>
-          <button id="mute">🔊 เสียงเครื่องนี้</button>
+          <button class="primary" id="toggle">เล่น</button>
+          <button id="next">ข้าม</button>
+          <button id="mute">ปิดเสียงเครื่องนี้</button>
+          <button id="fx">ปิดแสง</button>
         </div>
       </section>
       <section class="card">
-        <h2>📱 สแกนเพื่อเข้าห้อง</h2>
+        <h2>สแกนเพื่อเข้าห้อง</h2>
         <img id="qr" alt="QR code ของห้อง">
-        <p class="sub" id="warn" hidden>⚠️ ตอนนี้เปิดด้วย localhost เครื่องอื่นจะสแกนเข้าไม่ได้ ให้เปิดด้วยลิงก์สาธารณะ</p>
+        <p class="sub" id="warn" hidden>หมายเหตุ: ตอนนี้เปิดด้วย localhost เครื่องอื่นจะสแกนเข้าไม่ได้ ให้เปิดด้วยลิงก์สาธารณะ</p>
         <div class="row"><button id="copy">คัดลอกลิงก์</button></div>
       </section>
     </div>
     <div class="col">
       <section class="card">
-        <h2>🔍 ค้นหาเพลง</h2>
+        <h2>ค้นหาเพลง</h2>
         <form id="search">
           <input type="search" id="q" placeholder="ชื่อเพลง หรือ ศิลปิน">
           <button class="primary">ค้นหา</button>
@@ -97,7 +110,7 @@ form button{white-space:nowrap}
         <ul class="list" id="results"></ul>
       </section>
       <section class="card">
-        <h2>📃 คิวถัดไป (<span id="count">0</span>)</h2>
+        <h2>คิวถัดไป (<span id="count">0</span>)</h2>
         <ul class="list" id="queue"></ul>
       </section>
     </div>
@@ -131,7 +144,7 @@ if (valid) {
   $('warn').hidden = !['localhost', '127.0.0.1'].includes(location.hostname);
 }
 $('copy').onclick = async () => {
-  try { await navigator.clipboard.writeText(location.href); $('copy').textContent = 'คัดลอกแล้ว ✓'; }
+  try { await navigator.clipboard.writeText(location.href); $('copy').textContent = 'คัดลอกแล้ว'; }
   catch { prompt('คัดลอกลิงก์นี้', location.href); }
 };
 
@@ -206,10 +219,10 @@ socket.on('state', s => {
   $('online').textContent = s.online;
   $('title').textContent = s.current?.title || 'ยังไม่มีเพลง';
   $('by').textContent = s.current ? `เพิ่มโดย ${s.current.by}` : 'ค้นหาแล้วกด “เพิ่ม” ได้เลย';
-  $('toggle').textContent = s.playing ? '⏸ หยุด' : '▶ เล่น';
+  $('toggle').textContent = s.playing ? 'หยุด' : 'เล่น';
   $('count').textContent = s.queue.length;
   $('queue').replaceChildren(...s.queue.map(q =>
-    item(q, `เพิ่มโดย ${q.by} · ${fmt(q.duration)}`, '✕', () => socket.emit('remove', q.id))));
+    item(q, `เพิ่มโดย ${q.by} · ${fmt(q.duration)}`, 'ลบ', () => socket.emit('remove', q.id))));
   apply();
 });
 
@@ -229,8 +242,31 @@ $('mute').onclick = () => {
   if (!ready) return;
   const muted = player.isMuted();
   muted ? player.unMute() : player.mute();
-  $('mute').textContent = muted ? '🔊 เสียงเครื่องนี้' : '🔇 ปิดเสียงอยู่';
+  $('mute').textContent = muted ? 'ปิดเสียงเครื่องนี้' : 'เปิดเสียงเครื่องนี้';
 };
+
+/* ----- แสง: คำนวณจากเวลาเพลง ทุกเครื่องจึงขยับตรงกัน (ไม่ได้จับจังหวะจากเสียง) ----- */
+const bars = Array.from({ length: 24 }, () => $('eq').appendChild(document.createElement('b')));
+const beams = document.querySelectorAll('#lights i');
+const screenBox = document.querySelector('.screen');
+let fxOn = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fxLabel = () => $('fx').textContent = fxOn ? 'ปิดแสง' : 'เปิดแสง';
+$('fx').onclick = () => { fxOn = !fxOn; fxLabel(); };
+fxLabel();
+
+(function draw() {
+  const lit = fxOn && !!state?.current && state.playing;
+  const t = lit ? expected() : 0;
+  document.body.classList.toggle('lit', lit);
+  beams.forEach((b, i) => b.style.transform = `rotate(${(i ? 1 : -1) * (15 + 20 * Math.sin(t * .8))}deg)`);
+  const pulse = (1 + Math.sin(t * Math.PI * 2)) / 2; // 1 ครั้งต่อวินาที ไม่กะพริบแรง
+  screenBox.style.boxShadow = lit ? `0 0 ${12 + 28 * pulse}px rgba(255,255,255,${.25 + .35 * pulse})` : 'none';
+  bars.forEach((b, i) => {
+    const h = lit ? .1 + .9 * Math.abs(Math.sin(t * 3 + i * .55) * Math.sin(t * 1.3 + i * .21)) : .05;
+    b.style.transform = `scaleY(${h})`;
+  });
+  requestAnimationFrame(draw);
+})();
 
 $('search').onsubmit = async e => {
   e.preventDefault();
@@ -244,8 +280,8 @@ $('search').onsubmit = async e => {
     const list = await res.json();
     $('status').textContent = list.length ? '' : 'ไม่พบเพลง';
     $('results').replaceChildren(...list.map(s =>
-      item(s, `${s.author} · ${fmt(s.duration)}`, '+ เพิ่ม', b =>
-        socket.emit('add', s, () => { b.textContent = '✓'; b.disabled = true; }))));
+      item(s, `${s.author} · ${fmt(s.duration)}`, 'เพิ่ม', b =>
+        socket.emit('add', s, () => { b.textContent = 'เพิ่มแล้ว'; b.disabled = true; }))));
   } catch { $('status').textContent = 'ค้นหาไม่สำเร็จ ลองใหม่อีกครั้ง'; }
 };
 </script>
